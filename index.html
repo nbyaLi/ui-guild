@@ -1,0 +1,2074 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>海外直播公会招募 - 做海外娱播 就来UI公会</title>
+  <meta name="description" content="UI公会全球头部海外娱播公会直招：无入驻费、时间自由、最高90%分成、专属运营1对1带教。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Warm Dark Studio Neutral Ramp */
+      --bg-deep: #0E0D0B;
+      --bg-page: #12110F;
+      --bg-surface: #181614;
+      --bg-raised: #211E1B;
+      --bg-hover: #282420;
+
+      /* Text Roles (3 roles only) */
+      --text-primary: #EFE9DE;
+      --text-secondary: #ABA396;
+      --text-muted: #847D72;
+
+      /* Hairlines */
+      --border-subtle: rgba(239, 233, 222, 0.08);
+      --border-strong: rgba(239, 233, 222, 0.16);
+
+      /* Single Disciplined Accent: Studio Tungsten Warm Gold */
+      --accent: #D69E5C;
+      --accent-soft: rgba(214, 158, 92, 0.14);
+      --accent-ink: #12110F;
+
+      /* Typography */
+      --font-sans: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+      --font-serif: "Noto Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+      /* Radius Scale (nested math: outer 16 - pad 8 = 8) */
+      --radius-sm: 6px;
+      --radius-md: 8px;
+      --radius-lg: 14px;
+      --radius-xl: 16px;
+
+      /* Motion */
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --dur-fast: 150ms;
+      --dur-mid: 220ms;
+      --dur-enter: 420ms;
+
+      /* Container */
+      --container-max: 1200px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.65;
+      line-break: strict;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: 0;
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: 24px;
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        padding-inline: 32px;
+      }
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Icon standardization: Lucide 18px / 16px, stroke 1.5 */
+    .icon {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      stroke: currentColor;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+    }
+
+    .icon-sm {
+      width: 16px;
+      height: 16px;
+    }
+
+    /* =========================
+       Navigation
+       ========================= */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      background-color: rgba(18, 17, 15, 0.72);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid transparent;
+      transition: background-color var(--dur-mid) var(--ease), border-color var(--dur-mid) var(--ease);
+    }
+
+    .site-header.is-scrolled {
+      background-color: rgba(18, 17, 15, 0.92);
+      border-bottom-color: var(--border-subtle);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      color: var(--text-primary);
+    }
+
+    .brand-mark {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-raised);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 28px;
+    }
+
+    @media (min-width: 768px) {
+      .nav-links {
+        display: flex;
+      }
+    }
+
+    .nav-link {
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      transition: color var(--dur-fast) var(--ease);
+    }
+
+    .nav-link:hover {
+      color: var(--text-primary);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-nav {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 36px;
+      padding-inline: 16px;
+      border-radius: var(--radius-md);
+      background-color: var(--text-primary);
+      color: var(--bg-page);
+      font-size: 14px;
+      font-weight: 500;
+      transition: background-color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+    }
+
+    .btn-nav:hover {
+      background-color: #FFFFFF;
+    }
+
+    .btn-nav:active {
+      transform: scale(0.98);
+    }
+
+    .mobile-menu-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+    }
+
+    .mobile-menu-btn:hover {
+      background-color: var(--bg-raised);
+      color: var(--text-primary);
+    }
+
+    @media (min-width: 768px) {
+      .mobile-menu-btn {
+        display: none;
+      }
+    }
+
+    .mobile-drawer {
+      position: fixed;
+      top: 64px;
+      left: 0;
+      right: 0;
+      z-index: 45;
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 16px 24px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-6px);
+      transition: opacity var(--dur-mid) var(--ease), transform var(--dur-mid) var(--ease);
+    }
+
+    .mobile-drawer.is-open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .mobile-drawer a {
+      display: flex;
+      align-items: center;
+      height: 40px;
+      font-size: 15px;
+      color: var(--text-secondary);
+      transition: color var(--dur-fast) var(--ease);
+    }
+
+    .mobile-drawer a:hover {
+      color: var(--text-primary);
+    }
+
+    /* =========================
+       1. Hero Scene
+       ========================= */
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding-top: 64px;
+      background-color: var(--bg-page);
+      overflow: hidden;
+    }
+
+    .hero-backdrop {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .hero-image-wrap {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+
+    .hero-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 72% 45%;
+      display: block;
+      opacity: 0.92;
+    }
+
+    /* Seamless edge-matching masks into #12110F so there is never a hard seam */
+    .hero-mask-left {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, #12110F 0%, #12110F 34%, rgba(18, 17, 15, 0.78) 54%, rgba(18, 17, 15, 0.16) 78%, rgba(18, 17, 15, 0.25) 100%),
+        linear-gradient(180deg, rgba(18, 17, 15, 0.65) 0%, rgba(18, 17, 15, 0) 18%, rgba(18, 17, 15, 0) 68%, #12110F 100%);
+    }
+
+    @media (max-width: 767px) {
+      .hero-image {
+        object-position: 70% 24%;
+        opacity: 0.34;
+      }
+      .hero-mask-left {
+        background:
+          linear-gradient(180deg, rgba(18, 17, 15, 0.72) 0%, rgba(18, 17, 15, 0.56) 44%, #12110F 86%);
+      }
+    }
+
+    .hero-body {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      padding-block: 72px 56px;
+    }
+
+    @media (min-width: 768px) {
+      .hero-body {
+        padding-block: 96px 64px;
+      }
+    }
+
+    .hero-content {
+      max-width: 600px;
+    }
+
+    /* Signature Detail: Live studio status indicator (quiet, non-pill) */
+    .studio-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 24px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .status-code {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+    }
+
+    .status-sep {
+      width: 1px;
+      height: 12px;
+      background-color: var(--border-strong);
+    }
+
+    .hero-title {
+      margin: 0 0 24px;
+      font-family: var(--font-serif);
+      font-size: clamp(2.375rem, 5.2vw, 4rem);
+      font-weight: 600;
+      line-height: 1.14;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      text-wrap: balance;
+    }
+
+    .hero-title .line-accent {
+      color: var(--text-primary);
+    }
+
+    .hero-sub {
+      margin: 0 0 36px;
+      max-width: 560px;
+      font-size: 16px;
+      line-height: 1.8;
+      color: var(--text-secondary);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    @media (min-width: 768px) {
+      .hero-sub {
+        font-size: 17px;
+      }
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 48px;
+      padding-inline: 24px;
+      border-radius: var(--radius-md);
+      background-color: var(--text-primary);
+      color: var(--bg-page);
+      font-size: 15px;
+      font-weight: 500;
+      transition: background-color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+    }
+
+    .btn-primary:hover {
+      background-color: #FFFFFF;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 48px;
+      padding-inline: 24px;
+      border-radius: var(--radius-md);
+      background-color: rgba(33, 30, 27, 0.84);
+      border: 1px solid var(--border-strong);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      color: var(--text-primary);
+      font-size: 15px;
+      font-weight: 500;
+      transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--bg-hover);
+      border-color: rgba(239, 233, 222, 0.28);
+    }
+
+    .btn-secondary:active {
+      transform: scale(0.98);
+    }
+
+    /* Hero Bottom Spec Strip (composes first viewport cleanly, zero dead band) */
+    .hero-strip {
+      position: relative;
+      z-index: 2;
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+      background-color: rgba(18, 17, 15, 0.82);
+      backdrop-filter: blur(8px);
+    }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @media (min-width: 900px) {
+      .spec-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .spec-item {
+      padding: 20px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    @media (min-width: 900px) {
+      .spec-item {
+        padding: 24px 24px 24px 0;
+      }
+      .spec-item + .spec-item {
+        padding-left: 24px;
+        border-left: 1px solid var(--border-subtle);
+      }
+    }
+
+    @media (max-width: 899px) {
+      .spec-item {
+        padding: 16px 12px 16px 0;
+        border-bottom: 1px solid var(--border-subtle);
+      }
+      .spec-item:nth-child(even) {
+        padding-left: 16px;
+        border-left: 1px solid var(--border-subtle);
+      }
+      .spec-item:nth-last-child(-n+2) {
+        border-bottom: 0;
+      }
+    }
+
+    .spec-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .spec-value {
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.3;
+    }
+
+    .spec-value.is-accent {
+      color: var(--accent);
+    }
+
+    .spec-note {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    /* =========================
+       Shared Section Structure
+       ========================= */
+    .section {
+      padding-block: 80px;
+    }
+
+    @media (min-width: 768px) {
+      .section {
+        padding-block: 112px;
+      }
+    }
+
+    .section-alt {
+      background-color: var(--bg-deep);
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .section-head {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 48px;
+    }
+
+    @media (min-width: 768px) {
+      .section-head {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 32px;
+        margin-bottom: 56px;
+      }
+    }
+
+    .section-index {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .section-index .idx-num {
+      font-family: var(--font-mono);
+      color: var(--accent);
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(1.75rem, 3.2vw, 2.25rem);
+      font-weight: 600;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+      text-wrap: balance;
+    }
+
+    .section-desc {
+      margin: 0;
+      max-width: 420px;
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--text-secondary);
+    }
+
+    /* =========================
+       2. Advantages (2x2 Architectural Matrix)
+       ========================= */
+    .advantage-matrix {
+      display: grid;
+      grid-template-columns: 1fr;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      background-color: var(--bg-surface);
+      overflow: hidden;
+    }
+
+    @media (min-width: 768px) {
+      .advantage-matrix {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .adv-cell {
+      padding: 28px 24px;
+      border-bottom: 1px solid var(--border-subtle);
+      transition: background-color var(--dur-fast) var(--ease);
+    }
+
+    @media (min-width: 768px) {
+      .adv-cell {
+        padding: 36px 32px;
+      }
+      .adv-cell:nth-child(odd) {
+        border-right: 1px solid var(--border-subtle);
+      }
+      .adv-cell:nth-last-child(-n+2) {
+        border-bottom: 0;
+      }
+    }
+
+    @media (max-width: 767px) {
+      .adv-cell:last-child {
+        border-bottom: 0;
+      }
+    }
+
+    .adv-cell:hover {
+      background-color: var(--bg-raised);
+    }
+
+    .adv-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+    }
+
+    .adv-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .adv-icon {
+      color: var(--text-muted);
+    }
+
+    .adv-title {
+      margin: 0 0 12px;
+      font-size: 19px;
+      font-weight: 600;
+      line-height: 1.35;
+      color: var(--text-primary);
+    }
+
+    .adv-text {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.75;
+      color: var(--text-secondary);
+    }
+
+    /* =========================
+       3. Revenue Mode (Asymmetric Hierarchy)
+       ========================= */
+    .revenue-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 960px) {
+      .revenue-layout {
+        grid-template-columns: 7fr 5fr;
+        gap: 24px;
+        align-items: stretch;
+      }
+    }
+
+    .panel {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      padding: 28px 24px;
+    }
+
+    @media (min-width: 768px) {
+      .panel {
+        padding: 32px;
+      }
+    }
+
+    .panel-kicker {
+      font-size: 12px;
+      color: var(--accent);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .panel-title {
+      margin: 0 0 24px;
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--text-primary);
+    }
+
+    .revenue-main {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Crafted Tiered Revenue Chart */
+    .tier-chart {
+      margin: 8px 0 24px;
+      padding: 20px;
+      border-radius: var(--radius-md);
+      background-color: var(--bg-page);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .tier-scale {
+      display: grid;
+      grid-template-columns: 72px 1fr 72px;
+      gap: 16px;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-subtle);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .tier-scale-axis {
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .tier-scale-label {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .tier-scale-label.is-right {
+      text-align: right;
+    }
+
+    .tier-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .legend-swatch {
+      width: 12px;
+      height: 8px;
+      border-radius: 2px;
+      background-color: #4D473F;
+      flex-shrink: 0;
+    }
+
+    .legend-swatch.is-accent {
+      background-color: var(--accent);
+    }
+
+    .legend-swatch.is-striped {
+      background: repeating-linear-gradient(
+        -45deg,
+        rgba(214, 158, 92, 0.35),
+        rgba(214, 158, 92, 0.35) 3px,
+        rgba(214, 158, 92, 0.1) 3px,
+        rgba(214, 158, 92, 0.1) 6px
+      );
+      border-right: 1.5px solid var(--accent);
+    }
+
+    .tier-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .tier-summary-cell {
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background-color: var(--bg-page);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .tier-summary-label {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .tier-summary-val {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .tier-summary-val.is-accent {
+      color: var(--accent);
+    }
+
+    .tier-summary-sub {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .tier-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .tier-row {
+      display: grid;
+      grid-template-columns: 72px 1fr 72px;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .tier-name {
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .tier-row.is-highlight .tier-name {
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .tier-track {
+      position: relative;
+      height: 24px;
+      border-radius: 4px;
+      background-color: var(--bg-surface);
+      overflow: hidden;
+    }
+
+    /* Subtle reference ticks inside the bar track (60% -> 90% scale) */
+    .tier-track::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(
+        90deg,
+        transparent 33.33%,
+        rgba(239, 233, 222, 0.06) 33.33%,
+        rgba(239, 233, 222, 0.06) calc(33.33% + 1px),
+        transparent calc(33.33% + 1px),
+        transparent 66.66%,
+        rgba(239, 233, 222, 0.06) 66.66%,
+        rgba(239, 233, 222, 0.06) calc(66.66% + 1px),
+        transparent calc(66.66% + 1px)
+      );
+      pointer-events: none;
+    }
+
+    .tier-fill {
+      height: 100%;
+      border-radius: 4px;
+      background-color: #36322D;
+    }
+
+    .tier-row.is-mid .tier-fill {
+      background-color: #4D473F;
+    }
+
+    .tier-row.is-highlight .tier-fill {
+      background-color: var(--accent);
+    }
+
+    .tier-row.is-cap .tier-fill {
+      background: repeating-linear-gradient(
+        -45deg,
+        rgba(214, 158, 92, 0.24),
+        rgba(214, 158, 92, 0.24) 6px,
+        rgba(214, 158, 92, 0.08) 6px,
+        rgba(214, 158, 92, 0.08) 12px
+      );
+      border-right: 2px solid var(--accent);
+    }
+
+    .tier-val {
+      text-align: right;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .tier-row.is-highlight .tier-val,
+    .tier-row.is-cap .tier-val {
+      color: var(--accent);
+    }
+
+    .tier-footnote {
+      margin: 0;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 13px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .tier-footnote strong {
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .revenue-side {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .check-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .check-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--text-secondary);
+    }
+
+    .check-list .icon-box {
+      width: 18px;
+      height: 22px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    /* =========================
+       4. Process (Studio Timeline Rail)
+       ========================= */
+    .process-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 768px) {
+      .process-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 0;
+        border-top: 1px solid var(--border-subtle);
+      }
+    }
+
+    .step-item {
+      position: relative;
+      padding: 24px 0 0;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    @media (min-width: 768px) {
+      .step-item {
+        border-top: 0;
+        padding: 32px 24px 0 0;
+      }
+      .step-item + .step-item {
+        padding-left: 24px;
+        border-left: 1px solid var(--border-subtle);
+      }
+    }
+
+    .step-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .step-code {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .step-item.is-live .step-code {
+      color: var(--accent);
+    }
+
+    .step-live-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--accent);
+    }
+
+    .step-title {
+      margin: 0 0 8px;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .step-desc {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--text-secondary);
+      text-wrap: pretty;
+    }
+
+    /* =========================
+       5. Application Form Dossier
+       ========================= */
+    .apply-wrap {
+      max-width: 820px;
+      margin-inline: auto;
+    }
+
+    .apply-header {
+      margin-bottom: 32px;
+    }
+
+    .dossier-frame {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-xl);
+      padding: 8px;
+    }
+
+    @media (min-width: 768px) {
+      .dossier-frame {
+        padding: 12px;
+      }
+    }
+
+    .dossier-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 12px 14px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .dossier-bar-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dossier-bar-right {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .dossier-sheet {
+      background-color: #FFFFFF;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .dossier-sheet iframe {
+      display: block;
+      width: 100%;
+      border: 0;
+    }
+
+    /* =========================
+       6. FAQ (Asymmetric Split)
+       ========================= */
+    .faq-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+
+    @media (min-width: 900px) {
+      .faq-layout {
+        grid-template-columns: 4fr 8fr;
+        gap: 64px;
+        align-items: start;
+      }
+    }
+
+    .faq-aside {
+      position: static;
+    }
+
+    @media (min-width: 900px) {
+      .faq-aside {
+        position: sticky;
+        top: 96px;
+      }
+    }
+
+    .faq-contact-note {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .faq-contact-note strong {
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .faq-list {
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .faq-trigger {
+      width: 100%;
+      padding: 20px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      text-align: left;
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--text-primary);
+      transition: color var(--dur-fast) var(--ease);
+    }
+
+    .faq-trigger:hover {
+      color: var(--accent);
+    }
+
+    .faq-chevron {
+      color: var(--text-muted);
+      transition: transform var(--dur-mid) var(--ease), color var(--dur-fast) var(--ease);
+    }
+
+    .faq-item.is-open .faq-chevron {
+      transform: rotate(180deg);
+      color: var(--accent);
+    }
+
+    .faq-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows var(--dur-mid) var(--ease);
+    }
+
+    .faq-item.is-open .faq-panel {
+      grid-template-rows: 1fr;
+    }
+
+    .faq-panel-inner {
+      overflow: hidden;
+    }
+
+    .faq-answer {
+      margin: 0;
+      padding: 0 0 22px;
+      font-size: 14px;
+      line-height: 1.75;
+      color: var(--text-secondary);
+    }
+
+    /* =========================
+       7. Footer
+       ========================= */
+    .site-footer {
+      background-color: var(--bg-deep);
+      border-top: 1px solid var(--border-subtle);
+      padding-block: 48px 36px;
+    }
+
+    .footer-top {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    @media (min-width: 768px) {
+      .footer-top {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .footer-brand-sub {
+      margin: 6px 0 0;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .footer-contacts {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .contact-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .copy-wechat-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 28px;
+      padding-inline: 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-surface);
+      font-size: 12px;
+      color: var(--text-secondary);
+      transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
+    }
+
+    .copy-wechat-btn:hover {
+      background-color: var(--bg-raised);
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .footer-bottom {
+      padding-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Subtle single entrance on hero load */
+    @keyframes fadeRise {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero-enter {
+      animation: fadeRise var(--dur-enter) var(--ease) both;
+    }
+
+    .hero-enter-2 {
+      animation: fadeRise var(--dur-enter) var(--ease) 60ms both;
+    }
+
+    .hero-enter-3 {
+      animation: fadeRise var(--dur-enter) var(--ease) 120ms both;
+    }
+
+    .hero-enter-4 {
+      animation: fadeRise var(--dur-enter) var(--ease) 180ms both;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-enter, .hero-enter-2, .hero-enter-3, .hero-enter-4 {
+        animation: none;
+      }
+      * {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- 顶部导航栏 -->
+  <header id="navbar" class="site-header">
+    <div class="container nav-inner">
+      <a href="#" class="brand" aria-label="UI公会 首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg class="icon icon-sm" viewBox="0 0 24 24">
+            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+            <line x1="12" x2="12" y1="19" y2="22"/>
+          </svg>
+        </span>
+        <span>UI公会</span>
+      </a>
+
+      <nav class="nav-links" aria-label="主导航">
+        <a href="#advantage" class="nav-link">核心优势</a>
+        <a href="#revenue" class="nav-link">收益结构</a>
+        <a href="#process" class="nav-link">入驻流程</a>
+        <a href="#faq" class="nav-link">常见问题</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#apply" class="btn-nav">立即报名</a>
+        <button id="menuToggle" class="mobile-menu-btn" type="button" aria-label="展开导航菜单" aria-expanded="false" aria-controls="mobileDrawer">
+          <svg class="icon" viewBox="0 0 24 24">
+            <line x1="4" x2="20" y1="7" y2="7"/>
+            <line x1="4" x2="20" y1="12" y2="12"/>
+            <line x1="4" x2="20" y1="17" y2="17"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav id="mobileDrawer" class="mobile-drawer" aria-label="移动端导航">
+    <a href="#advantage">核心优势</a>
+    <a href="#revenue">收益结构</a>
+    <a href="#process">入驻流程</a>
+    <a href="#faq">常见问题</a>
+    <a href="#apply">在线初审申请</a>
+  </nav>
+
+  <!-- 1. 首屏 Hero 区 -->
+  <section class="hero">
+    <div class="hero-backdrop" aria-hidden="true">
+      <div class="hero-image-wrap">
+        <img
+          src="assets/hero-studio.webp"
+          alt="安静的深夜专业演播厅内，暖钨丝主光照亮一枚哑光黑专业电容麦克风"
+          class="hero-image"
+          width="1344"
+          height="756"
+          fetchpriority="high"
+        >
+        <div class="hero-mask-left"></div>
+      </div>
+    </div>
+
+    <div class="hero-body">
+      <div class="container">
+        <div class="hero-content">
+          <div class="studio-status hero-enter">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span class="status-code">ON AIR</span>
+            <span class="status-sep" aria-hidden="true"></span>
+            <span>海外娱播官方直招</span>
+          </div>
+
+          <h1 class="hero-title hero-enter-2">
+            做海外娱播<br>
+            <span class="line-accent">就来 UI公会</span>
+          </h1>
+
+          <p class="hero-sub hero-enter-3">
+            <span>全球头部公会直招 · 无入驻费 · 时间自由</span>
+            <span class="tabular">最高 90% 分成 · 专属运营 1 对 1 带教</span>
+          </p>
+
+          <div class="hero-actions hero-enter-4">
+            <a href="#apply" class="btn-primary">
+              <span>立即免费报名</span>
+              <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                <line x1="5" x2="19" y1="12" y2="12"/>
+                <polyline points="12 5 19 12 12 19"/>
+              </svg>
+            </a>
+            <a href="#advantage" class="btn-secondary">了解平台优势</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-strip">
+      <div class="container">
+        <div class="spec-grid">
+          <div class="spec-item">
+            <div class="spec-label"><span class="mono">01</span><span>分成上限</span></div>
+            <div class="spec-value is-accent tabular">最高 90%</div>
+            <div class="spec-note">70% 起步分成，上不封顶</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-label"><span class="mono">02</span><span>入驻费用</span></div>
+            <div class="spec-value tabular">0 元</div>
+            <div class="spec-note">无入驻费、无押金、无违约金</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-label"><span class="mono">03</span><span>结算周期</span></div>
+            <div class="spec-value">周结 / 月结</div>
+            <div class="spec-note">每周五结算上周收益</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-label"><span class="mono">04</span><span>初审响应</span></div>
+            <div class="spec-value tabular">24 小时内</div>
+            <div class="spec-note">专属运营 1 对 1 主动对接</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. 平台与公会优势 -->
+  <section id="advantage" class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-index">
+            <span class="idx-num">01</span>
+            <span>核心优势</span>
+          </div>
+          <h2 class="section-title">四大核心优势 解决直播难题</h2>
+        </div>
+        <p class="section-desc">全程扶持跟播政策，零基础也能快速上手</p>
+      </div>
+
+      <div class="advantage-matrix">
+        <article class="adv-cell">
+          <div class="adv-top">
+            <span class="adv-num">01</span>
+            <span class="adv-icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/>
+                <path d="M2 12h20"/>
+              </svg>
+            </span>
+          </div>
+          <h3 class="adv-title">海量全球流量</h3>
+          <p class="adv-text">
+            平台面向全球用户，新人专属超多流量扶持，提供热门活动推荐位，解决国内直播内卷、播的很棒却没人看的难题。
+          </p>
+        </article>
+
+        <article class="adv-cell">
+          <div class="adv-top">
+            <span class="adv-num">02</span>
+            <span class="adv-icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+              </svg>
+            </span>
+          </div>
+          <h3 class="adv-title">1对1全程运营</h3>
+          <p class="adv-text">
+            提供专属运营对接，从账号注册、开播调试到个性化内容策划、数据分析以及全程跟播指导带教。
+          </p>
+        </article>
+
+        <article class="adv-cell">
+          <div class="adv-top">
+            <span class="adv-num">03</span>
+            <span class="adv-icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24">
+                <circle cx="8" cy="8" r="6"/>
+                <path d="M18.09 10.37A6 6 0 1 1 10.34 18"/>
+                <path d="M7 6h1v4"/>
+                <path d="m16.71 13.88.7.71-2.82 2.82"/>
+              </svg>
+            </span>
+          </div>
+          <h3 class="adv-title">多元奖励渠道</h3>
+          <p class="adv-text">
+            打赏 70% 起步分成、保底任务奖金、热门活动激励奖、全勤奖、晨补、高人气奖励等多重收入来源。
+          </p>
+        </article>
+
+        <article class="adv-cell">
+          <div class="adv-top">
+            <span class="adv-num">04</span>
+            <span class="adv-icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 16 14"/>
+              </svg>
+            </span>
+          </div>
+          <h3 class="adv-title">时间自由无约束</h3>
+          <p class="adv-text">
+            无强制时长、无违约金，线上合作不签合同、兼职全职均可，在家就能开播。
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 薪资与收益模式 -->
+  <section id="revenue" class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-index">
+            <span class="idx-num">02</span>
+            <span>收益结构</span>
+          </div>
+          <h2 class="section-title">透明化收益结构模式</h2>
+        </div>
+        <p class="section-desc">无任何隐藏扣费，收入明细实时可查，一目了然</p>
+      </div>
+
+      <div class="revenue-layout">
+        <!-- 主数据面板：阶梯式分成体系 -->
+        <div class="panel revenue-main">
+          <div>
+            <span class="panel-kicker">基础分成</span>
+            <h3 class="panel-title">阶梯式分成体系</h3>
+
+            <div class="tier-chart" aria-label="阶梯分成比例图示">
+              <div class="tier-scale">
+                <span class="tier-scale-label">档位</span>
+                <div class="tier-scale-axis">
+                  <span>60%</span>
+                  <span>70%</span>
+                  <span>80%</span>
+                  <span>90%</span>
+                </div>
+                <span class="tier-scale-label is-right">分成比例</span>
+              </div>
+              <div class="tier-rows">
+                <!-- Scale mapped from 60%..90% so differences read clearly: 70%=33.3%, 72%=40%, 75%=50%, 90%=100% -->
+                <div class="tier-row">
+                  <span class="tier-name">新人档</span>
+                  <div class="tier-track">
+                    <div class="tier-fill" style="width: 33.3%"></div>
+                  </div>
+                  <span class="tier-val">70% 分成</span>
+                </div>
+
+                <div class="tier-row is-mid">
+                  <span class="tier-name">达标档</span>
+                  <div class="tier-track">
+                    <div class="tier-fill" style="width: 40%"></div>
+                  </div>
+                  <span class="tier-val">72% 分成</span>
+                </div>
+
+                <div class="tier-row is-highlight">
+                  <span class="tier-name">头部档</span>
+                  <div class="tier-track">
+                    <div class="tier-fill" style="width: 50%"></div>
+                  </div>
+                  <span class="tier-val">75% 分成</span>
+                </div>
+
+                <div class="tier-row is-cap">
+                  <span class="tier-name">高阶激励</span>
+                  <div class="tier-track">
+                    <div class="tier-fill" style="width: 100%"></div>
+                  </div>
+                  <span class="tier-val">最高 90%</span>
+                </div>
+              </div>
+              <div class="tier-legend">
+                <span class="legend-item"><span class="legend-swatch"></span><span>新人 / 达标档</span></span>
+                <span class="legend-item"><span class="legend-swatch is-accent"></span><span>头部档基准</span></span>
+                <span class="legend-item"><span class="legend-swatch is-striped"></span><span>高流水叠加激励上限</span></span>
+              </div>
+            </div>
+
+            <div class="tier-summary-grid">
+              <div class="tier-summary-cell">
+                <span class="tier-summary-label">起步比例</span>
+                <span class="tier-summary-val tabular">70% 起步</span>
+                <span class="tier-summary-sub">打赏分成透明，无额外抽成</span>
+              </div>
+              <div class="tier-summary-cell">
+                <span class="tier-summary-label">新人周保底</span>
+                <span class="tier-summary-val is-accent tabular">600–1000 元</span>
+                <span class="tier-summary-sub">每周可叠加活动与阶梯奖励</span>
+              </div>
+            </div>
+          </div>
+
+          <p class="tier-footnote">
+            <span>流水越高分成比例越高，上不封顶</span>
+            <strong class="mono">70% → 90%</strong>
+          </p>
+        </div>
+
+        <!-- 侧栏双块：激励奖金 + 结算保障 -->
+        <div class="revenue-side">
+          <div class="panel">
+            <span class="panel-kicker">激励奖金</span>
+            <h3 class="panel-title">多重收入可叠加</h3>
+            <ul class="check-list">
+              <li>
+                <span class="icon-box" aria-hidden="true">
+                  <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <span class="tabular">新人开播每周保底 600-1000 元不等</span>
+              </li>
+              <li>
+                <span class="icon-box" aria-hidden="true">
+                  <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <span>平台活动人人可参与获收益</span>
+              </li>
+              <li>
+                <span class="icon-box" aria-hidden="true">
+                  <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <span>流水突破阶梯奖</span>
+              </li>
+              <li>
+                <span class="icon-box" aria-hidden="true">
+                  <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <span>推荐新主播奖励</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="panel">
+            <span class="panel-kicker">结算保障</span>
+            <h3 class="panel-title">结算周期可供选择</h3>
+            <ul class="check-list">
+              <li>
+                <span class="icon-box" aria-hidden="true">
+                  <svg class="icon icon-sm" viewBox="0 0 24 24">
+                    <rect width="18" height="18" x="3" y="4" rx="2"/>
+                    <line x1="16" x2="16" y1="2" y2="6"/>
+                    <line x1="8" x2="8" y1="2" y2="6"/>
+                    <line x1="3" x2="21" y1="10" y2="10"/>
+                  </svg>
+                </span>
+                <span>周结 / 月结双周期可选</span>
+              </li>
+              <li>
+                <span class="icon-box" aria-hidden="true">
+                  <svg class="icon icon-sm" viewBox="0 0 24 24">
+                    <rect width="20" height="14" x="2" y="5" rx="2"/>
+                    <line x1="2" x2="22" y1="10" y2="10"/>
+                  </svg>
+                </span>
+                <span>支持国内主流收款方式</span>
+              </li>
+              <li>
+                <span class="icon-box" aria-hidden="true">
+                  <svg class="icon icon-sm" viewBox="0 0 24 24">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                    <polyline points="14 2 14 8 20 8"/>
+                    <line x1="8" x2="16" y1="13" y2="13"/>
+                    <line x1="8" x2="16" y1="17" y2="17"/>
+                  </svg>
+                </span>
+                <span>结算明细随时可查</span>
+              </li>
+              <li>
+                <span class="icon-box" aria-hidden="true">
+                  <svg class="icon icon-sm" viewBox="0 0 24 24">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    <polyline points="9 12 11 14 15 10"/>
+                  </svg>
+                </span>
+                <span>无任何隐藏扣费</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 入驻流程 -->
+  <section id="process" class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-index">
+            <span class="idx-num">03</span>
+            <span>入驻流程</span>
+          </div>
+          <h2 class="section-title">4步简单流程 快速开启探索</h2>
+        </div>
+        <p class="section-desc">从报名到开播最快当天完成，全程一对一指导</p>
+      </div>
+
+      <div class="process-grid">
+        <div class="step-item">
+          <div class="step-meta">
+            <span class="step-code">STEP 01</span>
+          </div>
+          <h3 class="step-title">提交申请</h3>
+          <p class="step-desc">在线填写表单，1 分钟即可完成</p>
+        </div>
+
+        <div class="step-item">
+          <div class="step-meta">
+            <span class="step-code">STEP 02</span>
+          </div>
+          <h3 class="step-title">快速审核</h3>
+          <p class="step-desc">运营 24 小时内完成初审，主动联系</p>
+        </div>
+
+        <div class="step-item">
+          <div class="step-meta">
+            <span class="step-code">STEP 03</span>
+          </div>
+          <h3 class="step-title">开播培训</h3>
+          <p class="step-desc">专属运营 1 对 1 指导，进行开播调试</p>
+        </div>
+
+        <div class="step-item is-live">
+          <div class="step-meta">
+            <span class="step-code">STEP 04</span>
+            <span class="step-live-tag">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>ON AIR</span>
+            </span>
+          </div>
+          <h3 class="step-title">正式开播</h3>
+          <p class="step-desc">开启海外直播，享受全量扶持政策</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. 在线初审申请表单 -->
+  <section id="apply" class="section section-alt">
+    <div class="container">
+      <div class="apply-wrap">
+        <div class="section-head apply-header">
+          <div>
+            <div class="section-index">
+              <span class="idx-num">04</span>
+              <span>在线初审</span>
+            </div>
+            <h2 class="section-title">在线初审申请</h2>
+          </div>
+          <p class="section-desc">填写下方资料，运营将在 24 小时内主动联系对接</p>
+        </div>
+
+        <div class="dossier-frame">
+          <div class="dossier-bar">
+            <span class="dossier-bar-left">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>UI公会主播入驻初审表</span>
+            </span>
+            <span class="dossier-bar-right">全程免费 · 0 入驻费</span>
+          </div>
+          <div class="dossier-sheet">
+            <iframe
+              id="goldendata_form_Rk6Z31"
+              title="UI公会在线初审申请表单"
+              src="https://jsj.top/f/Rk6Z31?background=white&banner=show&embedded=true&inner_redirect=false"
+              width="100%"
+              height="1986"
+              loading="lazy"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. FAQ 常见问题 -->
+  <section id="faq" class="section">
+    <div class="container">
+      <div class="faq-layout">
+        <div class="faq-aside">
+          <div class="section-index">
+            <span class="idx-num">05</span>
+            <span>常见问题</span>
+          </div>
+          <h2 class="section-title">常见问题解答</h2>
+          <p class="section-desc" style="margin-top: 12px;">你关心的问题，这里都有答案</p>
+
+          <div class="faq-contact-note">
+            <span>如需一对一咨询，可直接联系运营负责人</span>
+            <strong>咨询微信：bigoqq · 负责人：月亮</strong>
+          </div>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item is-open">
+            <button class="faq-trigger" type="button" aria-expanded="true">
+              <span>加入需要交入驻费或押金吗？</span>
+              <svg class="icon faq-chevron" viewBox="0 0 24 24" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                <p class="faq-answer">
+                  全程免费，无任何入驻费、押金、违约金，不收取任何费用。我们的收益来自平台官方分成，不会向主播收取任何费用以及抽成。
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false">
+              <span>不会外语可以做海外直播吗？</span>
+              <svg class="icon faq-chevron" viewBox="0 0 24 24" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                <p class="faq-answer">
+                  可以的。直播主要面向华语区粉丝群体，以及平台有成熟的自动翻译辅助，全程讲中文，零基础也能上手。
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false">
+              <span>开播有什么硬性要求吗？</span>
+              <svg class="icon faq-chevron" viewBox="0 0 24 24" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                <p class="faq-answer">
+                  年满 18 周岁，有电脑/手机即可，无经验也可加入。我们提供完整的开播培训和运营指导，门槛很低。
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false">
+              <span>多久结算一次收入？</span>
+              <svg class="icon faq-chevron" viewBox="0 0 24 24" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                <p class="faq-answer">
+                  支持周结与月结两种模式，每周五结算上周收益，支持微信、支付宝、银行卡等多种国内主流收款方式。
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false">
+              <span>每天必须播多久？</span>
+              <svg class="icon faq-chevron" viewBox="0 0 24 24" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                <p class="faq-answer">
+                  无强制开播时长，时间自由安排，兼职全职都可以。当然开播时长越稳定，收益和流量扶持也会越好。
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false">
+              <span>审核需要多久？</span>
+              <svg class="icon faq-chevron" viewBox="0 0 24 24" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                <p class="faq-answer">
+                  提交申请后 24 小时内，运营会主动联系对接详情，一般工作日当天就会有回复，请保持联系方式畅通。
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. 页脚 -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <span class="brand">
+            <span class="brand-mark" aria-hidden="true">
+              <svg class="icon icon-sm" viewBox="0 0 24 24">
+                <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                <line x1="12" x2="12" y1="19" y2="22"/>
+              </svg>
+            </span>
+            <span>UI公会</span>
+          </span>
+          <p class="footer-brand-sub">海外娱播公会直招 · 全程 1 对 1 运营带教</p>
+        </div>
+
+        <div class="footer-contacts">
+          <div class="contact-item">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            </svg>
+            <span>咨询微信：<span class="mono">bigoqq</span></span>
+            <button id="copyWechat" class="copy-wechat-btn" type="button">复制</button>
+          </div>
+
+          <div class="contact-item">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+            <span>负责人：月亮</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 UI公会 版权所有 · 隐私政策</span>
+        <span class="mono">UI GUILD</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Header scroll border & subtle backdrop step (no layout property animation)
+    const navbar = document.getElementById("navbar");
+    const syncHeader = () => {
+      navbar.classList.toggle("is-scrolled", window.scrollY > 24);
+    };
+    window.addEventListener("scroll", syncHeader, { passive: true });
+    syncHeader();
+
+    // Mobile menu drawer
+    const menuToggle = document.getElementById("menuToggle");
+    const mobileDrawer = document.getElementById("mobileDrawer");
+    menuToggle.addEventListener("click", () => {
+      const open = mobileDrawer.classList.toggle("is-open");
+      menuToggle.setAttribute("aria-expanded", String(open));
+    });
+    mobileDrawer.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        mobileDrawer.classList.remove("is-open");
+        menuToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    // FAQ accordion
+    document.querySelectorAll(".faq-trigger").forEach((trigger) => {
+      trigger.addEventListener("click", () => {
+        const item = trigger.closest(".faq-item");
+        const isOpen = item.classList.toggle("is-open");
+        trigger.setAttribute("aria-expanded", String(isOpen));
+      });
+    });
+
+    // Click to copy WeChat ID
+    const copyBtn = document.getElementById("copyWechat");
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText("bigoqq");
+        copyBtn.textContent = "已复制";
+        setTimeout(() => {
+          copyBtn.textContent = "复制";
+        }, 1800);
+      } catch {
+        copyBtn.textContent = "bigoqq";
+      }
+    });
+
+    // Smooth anchor scrolling with fixed header offset
+    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+      anchor.addEventListener("click", (e) => {
+        const id = anchor.getAttribute("href");
+        if (!id || id === "#") return;
+        const target = document.querySelector(id);
+        if (target) {
+          e.preventDefault();
+          const top = target.getBoundingClientRect().top + window.scrollY - 72;
+          window.scrollTo({ top, behavior: "smooth" });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
